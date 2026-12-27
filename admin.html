@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KH News Admin (Local Only)</title>
+<style>body{font-family:Inter,system-ui,sans-serif;background:#F3F4F6;color:#282D78;margin:0;padding:24px}.wrap{max-width:900px;margin:auto;background:#fff;border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(40,45,120,.1)}input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd;border-radius:10px;box-sizing:border-box}button{background:#EC1F27;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-weight:800;cursor:pointer;margin:4px}.warn{background:#fff1f2;border:1px solid #ffc9cd;padding:15px;border-radius:12px;color:#8f1118}.item{border:1px solid #e3e6f0;border-radius:12px;padding:14px;margin:10px 0}</style></head><body><div class="wrap">
+<h1>📰 KH News — Draft Manager</h1><div class="warn"><b>Local only / শুধু এই ব্রাউজারে:</b> This is NOT a secure admin panel or database. Drafts save only in this browser (localStorage). Real CMS needs backend login + database. / এটি নিরাপদ অ্যাডমিন প্যানেল নয়, ড্রাফট শুধু এই ব্রাউজারে থাকে।</div>
+<form id="f"><label>Title<input name="title" required></label><label>Slug<input name="slug" required placeholder="my-news-title"></label>
+<label>Category<select name="cat"><option>Saudi News</option><option>Investor & Business</option><option>Government Updates</option><option>Visa & Immigration</option><option>Travel & Tourism</option><option>Hajj & Umrah</option><option>Business Compliance</option><option>Expat Updates</option><option>Digital & Technology</option><option>Company News</option></select></label>
+<label>Status<select name="status"><option>Draft</option><option>Ready to Publish</option><option>Archived</option></select></label>
+<label>Excerpt<textarea name="excerpt"></textarea></label><label>Article Body<textarea name="body" rows="7"></textarea></label>
+<label>Official Source URL<input name="source" type="url"></label><button>Save Draft Locally</button></form>
+<button onclick="exportJson()">⬇ Export Drafts JSON</button><a href="index.html"><button style="background:#282D78">← News Page</button></a>
+<h2>Saved Drafts</h2><div id="list"></div></div>
+<script>const KEY='khNewsDrafts';const get=()=>JSON.parse(localStorage.getItem(KEY)||'[]');
+function draw(){const d=get();list.innerHTML=d.length?d.map((x,i)=>`<div class="item"><b>${x.title}</b><br><small>${x.cat} • ${x.status} • /news/${x.slug}</small><p>${x.excerpt||''}</p><button onclick="del(${i})">Delete</button></div>`).join(''):'<p>No drafts yet.</p>'}
+f.onsubmit=e=>{e.preventDefault();const d=get();d.unshift(Object.fromEntries(new FormData(f)));localStorage.setItem(KEY,JSON.stringify(d));f.reset();draw();alert('Draft saved in this browser only.')};
+function del(i){const d=get();d.splice(i,1);localStorage.setItem(KEY,JSON.stringify(d));draw()}
+function exportJson(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(get(),null,2)],{type:'application/json'}));a.download='kh-news-drafts.json';a.click()}
+draw();</script></body></html>
