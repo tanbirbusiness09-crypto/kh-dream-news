@@ -109,6 +109,54 @@ footer h4{color:#fff;font-weight:900;margin-bottom:16px}footer a{display:block;p
 .article h3{font-size:22px;font-weight:900;margin:26px 0 10px;color:#172653}.article ul{margin:0 0 18px 20px;color:#43527c;line-height:1.85}.keybox{background:#f0f3fc;border-left:5px solid #EC1F27;border-radius:14px;padding:20px 22px;margin:22px 0}.keybox b{color:#172653}.related{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.rel{border:2px solid #e7ecf8;border-radius:16px;padding:16px;cursor:pointer;font-weight:800;line-height:1.45}.rel:hover{border-color:#EC1F27;color:#EC1F27}@media(max-width:620px){.related{grid-template-columns:1fr}.faq .support{padding:26px 22px}.support .wa{width:100%;text-align:center}h2.title{font-size:30px}}.close{position:sticky;top:14px;float:right;margin:14px;border:0;background:#EC1F27;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;z-index:2}
 @media(max-width:1000px){.feat,.press,.newsletter{grid-template-columns:1fr}#faqList{grid-template-columns:1fr}.grid,.events{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:repeat(3,1fr)}.menu{display:none}.fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.grid,.events,.tgrid{grid-template-columns:1fr}.big{min-height:400px}.trend,.newsletter,.cta{padding:30px 22px}.hero{padding:56px 0}.article .bd{padding:24px}.article .ph{height:240px}.fgrid{grid-template-columns:1fr}}
+
+/* Visual Journey expanding panels — same as main site */
+#events{background:#f7f8fb;margin-top:64px;padding:70px 0 76px}
+#events .head{align-items:flex-end}#events .sub{text-align:right;margin-left:auto}
+.events{display:flex;gap:18px;height:640px}
+.ev{flex:1 1 0;height:auto;border-radius:42px;min-width:0;transition:flex .75s cubic-bezier(.22,1,.36,1);box-shadow:0 20px 45px rgba(23,38,83,.13)}
+.ev img{position:absolute;inset:0;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.ev:hover,.ev:focus,.ev.active{flex:2.75 1 0;outline:0}
+.ev:hover img,.ev:focus img,.ev.active img{transform:scale(1.045)}
+.ev .shade{background:linear-gradient(180deg,transparent 48%,rgba(5,10,28,.72));opacity:.55;transition:.5s}
+.ev:hover .shade,.ev:focus .shade,.ev.active .shade{opacity:1}
+.ev .txt{left:0;right:0;padding:42px;opacity:0;transform:translateY(18px);transition:.45s .12s;white-space:nowrap}
+.ev:hover .txt,.ev:focus .txt,.ev.active .txt{opacity:1;transform:none}
+.ev .line{width:42px;height:5px;border-radius:9px;background:#ff3348;margin-bottom:18px}
+.ev h3{font-size:clamp(28px,3vw,42px);margin:0 0 18px;letter-spacing:-.8px}
+.ev .view{display:flex;align-items:center;gap:12px;color:#ff3348;font-size:13px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
+.ev .view i{font-style:normal;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;font-size:15px}
+/* FAQ same layout */
+#faq{padding-top:76px}.faq{display:grid;grid-template-columns:.92fr 1.65fr;gap:52px;align-items:start}
+.faq .support{display:block;background:linear-gradient(145deg,#12306f,#0a1f4d);border-radius:30px;padding:48px 42px;margin:0;position:sticky;top:96px;overflow:hidden}
+.faq .support:after{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.055);right:-110px;top:-110px}
+.faq .support .eyebrow{color:#7fb0ff}.faq .support h2{font-size:clamp(36px,4vw,54px);line-height:1.12;font-weight:900;letter-spacing:-1.2px;margin:18px 0}
+.faq .support>p{font-size:17px;max-width:none;margin:0 0 30px}
+.supportbox{position:relative;z-index:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px}
+.supportbox .row{display:flex;gap:16px;align-items:center;margin-bottom:20px}.supportbox .ic{width:52px;height:52px;flex:none;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:23px}
+.supportbox b{font-size:17px}.supportbox small{display:block;color:#b9c8ef;margin-top:4px}
+.supportbox .wa{background:#fff;color:#172653;padding:13px 22px;margin-bottom:14px}
+.supportbox .phone{display:block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:15px 18px;font-weight:800}
+.contactbtn{position:relative;z-index:1;display:block;text-align:center;background:#fff;color:#172653;font-weight:900;border-radius:15px;padding:18px;margin-top:26px}
+#faqList{display:block}.qa{border:1px solid #e4e9f5;border-radius:20px;margin-bottom:16px;box-shadow:0 10px 28px rgba(23,38,83,.055)}
+.qa button{align-items:center;padding:24px 28px;font-size:18px}
+.qa .plus{order:-1;flex:none;width:42px;height:42px;border-radius:12px;background:#eef2f8;color:#7c8bb0;display:grid;place-items:center;font-size:24px;font-weight:600}
+.qa.open .plus{background:#f43a45;color:#fff;transform:none;box-shadow:0 10px 22px rgba(244,58,69,.3)}
+.qa .ans p{padding:0 28px 26px 92px;font-size:16px}
+.findbox{display:flex;gap:18px;align-items:center;background:#f3f6fb;border:1px solid #e4e9f5;border-radius:20px;padding:24px 28px;color:#5b6a94}
+.findbox .ic{width:48px;height:48px;flex:none;border-radius:50%;background:#dfe6f3;color:#172653;display:grid;place-items:center;font-weight:900;font-size:20px}
+.findbox a{display:block;color:#172653;font-weight:900;margin-top:4px}
+/* Need Travel Assistance */
+.cta{background:#fff;border:1px solid #edf0f7;border-radius:0;margin:76px 0 0;padding:86px 30px 92px;color:#101827;box-shadow:none}
+.cta h2{color:#101827}.cta p{color:#66738d;font-size:18px;max-width:720px}
+.ctabtns{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.ctabtns a{padding:19px 34px;border-radius:15px;font-weight:900;font-size:17px;transition:.25s}
+.ctabtns a:hover{transform:translateY(-3px)}
+.ctabtns .flight{background:#0a2a63;color:#fff;box-shadow:0 16px 30px rgba(10,42,99,.22)}
+.ctabtns .hotel{background:#fff;color:#172653;border:2px solid #dbe2f0}
+.ctabtns .contact{background:#f43a45;color:#fff;border-radius:99px;box-shadow:0 16px 30px rgba(244,58,69,.28)}
+@media(max-width:1000px){.faq{grid-template-columns:1fr}.faq .support{position:static}.events{height:540px}}
+@media(max-width:700px){#events .sub{text-align:left;margin:0}.events{flex-direction:column;height:auto}.ev{height:150px;flex:none;border-radius:28px}.ev.active,.ev:hover,.ev:focus{height:430px;flex:none}.ev .txt{padding:28px;white-space:normal}.faq{gap:28px}.faq .support{padding:34px 26px}.qa button{padding:20px}.qa .ans p{padding:0 20px 22px}.cta{padding:56px 20px}.ctabtns a{width:100%;text-align:center}}
 </style></head><body>
 <div class="top"><div class="wrap"><span data-en="KH DREAM SERVICES LTD — Riyadh · Jeddah · Jubail" data-bn="KH DREAM SERVICES LTD — রিয়াদ · জেদ্দা · জুবাইল">KH DREAM SERVICES LTD — Riyadh · Jeddah · Jubail</span><span>info@khdreamservices.com · +966 57 303 0940</span></div></div>
 <header><div class="wrap nav">
@@ -165,7 +213,7 @@ footer h4{color:#fff;font-weight:900;margin-bottom:16px}footer a{display:block;p
 <section id="events"><div class="wrap">
 <div class="head reveal"><div><div class="eyebrow" data-en="Visual Journey" data-bn="ছবিতে আমাদের যাত্রা">Visual Journey</div>
 <h2 class="title" data-en="Exclusive Corporate Events" data-bn="কর্পোরেট ইভেন্ট">Exclusive Corporate Events</h2>
-<p class="sub" data-en="A glimpse into our seminars, premium tours and business gatherings." data-bn="আমাদের সেমিনার, প্রিমিয়াম ট্যুর ও বিজনেস আয়োজনের ঝলক।">A glimpse into our seminars, premium tours and business gatherings.</p></div></div>
+<p class="sub" data-en="Take a glimpse into our world-class seminars, premium tours, and global B2B partnerships." data-bn="আমাদের সেমিনার, প্রিমিয়াম ট্যুর ও গ্লোবাল বিজনেস আয়োজনের ঝলক।">Take a glimpse into our world-class seminars, premium tours, and global B2B partnerships.</p></div></div>
 <div class="events" id="eventsGrid"></div>
 </div></section>
 <div class="wrap"><div class="newsletter reveal">
@@ -177,19 +225,22 @@ footer h4{color:#fff;font-weight:900;margin-bottom:16px}footer a{display:block;p
 <input type="email" id="email" required placeholder="Your email address">
 <button data-en="Subscribe Now" data-bn="সাবস্ক্রাইব করুন">Subscribe Now</button><div class="nmsg" id="nmsg"></div></form>
 </div></div>
-<section id="faq"><div class="wrap">
-<div class="head reveal"><div><div class="eyebrow" data-en="Support & Help" data-bn="সাপোর্ট ও সাহায্য">Support &amp; Help</div>
-<h2 class="title" data-en="Frequently Asked Questions" data-bn="সাধারণ জিজ্ঞাসা">Frequently Asked Questions</h2></div></div>
-<div class="faq">
-<div class="support reveal"><h3 data-en="24/7 Corporate Support" data-bn="২৪/৭ কর্পোরেট সাপোর্ট">24/7 Corporate Support</h3>
-<p data-en="Always here to help with investor licensing, visa processing, air ticketing and tours." data-bn="ইনভেস্টর লাইসেন্স, ভিসা প্রসেসিং, এয়ার টিকেটিং ও ট্যুরে সবসময় পাশে আছি।">Always here to help with investor licensing, visa processing, air ticketing and tours.</p>
-<a class="wa" href="https://wa.me/966573030940?text=Hello%20KH%20DREAM%2C%20I%20need%20assistance." target="_blank" rel="noopener">💬 WhatsApp Us</a></div>
-<div id="faqList"></div>
+<section id="faq"><div class="wrap"><div class="faq">
+<div class="support reveal"><div class="eyebrow" data-en="Support & Help" data-bn="সাপোর্ট ও সাহায্য">Support &amp; Help</div>
+<h2 data-en="Frequently Asked Questions" data-bn="সাধারণ জিজ্ঞাসা">Frequently Asked Questions</h2>
+<p data-en="Find answers to common questions about our corporate travel services, visa processing, and exclusive deals." data-bn="আমাদের কর্পোরেট ট্রাভেল সার্ভিস, ভিসা প্রসেসিং ও এক্সক্লুসিভ অফার সম্পর্কে সাধারণ প্রশ্নের উত্তর জানুন।">Find answers to common questions about our corporate travel services, visa processing, and exclusive deals.</p>
+<div class="supportbox"><div class="row"><span class="ic">🎧</span><div><b data-en="24/7 Corporate Support" data-bn="২৪/৭ কর্পোরেট সাপোর্ট">24/7 Corporate Support</b><small data-en="Always here to help" data-bn="সবসময় সাহায্যের জন্য আছি">Always here to help</small></div></div>
+<a class="wa" href="https://wa.me/966572020028?text=Hello%20KH%20DREAM%2C%20I%20need%20assistance." target="_blank" rel="noopener">💬 WhatsApp Us</a>
+<a class="phone" href="tel:+966572020028">📞&nbsp; +966 57 202 0028</a></div>
+<a class="contactbtn" href="mailto:info@khdreamservices.com">✉&nbsp; <span data-en="Contact Support" data-bn="সাপোর্টে যোগাযোগ">Contact Support</span></a></div>
+<div><div id="faqList"></div><div class="findbox reveal"><span class="ic">?</span><div><span data-en="Can't find what you're looking for?" data-bn="যা খুঁজছেন তা পাচ্ছেন না?">Can't find what you're looking for?</span><a href="https://wa.me/966572020028" target="_blank" rel="noopener"><span data-en="Contact our support team" data-bn="আমাদের সাপোর্ট টিমে যোগাযোগ করুন">Contact our support team</span> →</a></div></div></div>
 </div></div></section>
-<div class="wrap"><div class="cta reveal">
+<div class="cta reveal"><div class="wrap">
 <h2 data-en="Need Travel Assistance?" data-bn="ট্রাভেল সহায়তা দরকার?">Need Travel Assistance?</h2>
-<p data-en="Our experts are available to assist with your investor, visa, ticketing and travel needs across Riyadh, Jeddah and Jubail." data-bn="রিয়াদ, জেদ্দা ও জুবাইলে ইনভেস্টর, ভিসা, টিকেটিং ও ট্রাভেলের সব সহায়তায় আমাদের টিম প্রস্তুত।">Our experts are available to assist with your investor, visa, ticketing and travel needs across Riyadh, Jeddah and Jubail.</p>
-<a class="wa" href="https://wa.me/966573030940?text=Hello%20KH%20DREAM%2C%20I%20need%20travel%20assistance." target="_blank" rel="noopener">Chat on WhatsApp — +966 57 303 0940</a>
+<p data-en="Our corporate experts are available 24/7 to assist with your global travel needs." data-bn="আপনার গ্লোবাল ট্রাভেল প্রয়োজনে আমাদের কর্পোরেট টিম ২৪/৭ প্রস্তুত।">Our corporate experts are available 24/7 to assist with your global travel needs.</p>
+<div class="ctabtns"><a class="flight" href="https://kh-dream-air-ticketing.vercel.app" target="_blank" rel="noopener">✈&nbsp; <span data-en="Book Flight" data-bn="ফ্লাইট বুক করুন">Book Flight</span></a>
+<a class="hotel" href="https://wa.me/966572020028?text=Hello%20KH%20DREAM%2C%20I%20want%20to%20book%20a%20hotel." target="_blank" rel="noopener">🏨&nbsp; <span data-en="Book Hotel" data-bn="হোটেল বুক করুন">Book Hotel</span></a>
+<a class="contact" href="https://wa.me/966572020028?text=Hello%20KH%20DREAM%2C%20I%20need%20travel%20assistance." target="_blank" rel="noopener">🎧&nbsp; <span data-en="Contact Us" data-bn="যোগাযোগ করুন">Contact Us</span></a></div>
 </div></div>
 <footer><div class="wrap"><div class="fgrid">
 <div><a class="logo" href="#" style="color:#fff">KH <b>DREAM</b><small>NEWS &amp; MEDIA HUB</small></a>
@@ -235,10 +286,12 @@ function renderGrid(){
 }
 function renderTrend(){$('tgrid').innerHTML=[2,5,6,7,8].map((idx,n)=>{const a=ARTICLES[idx];return `<div class="titem" onclick="openArticle(${idx})"><div class="num">${n+1}</div><div class="th"><img loading="lazy" src="${a.img}" alt=""></div><span class="badge" style="font-size:9px;padding:3px 8px">${a.cat}</span><h4>${title(a)}</h4><small>${a.read}</small></div>`}).join('')}
 function renderEvents(){
- const ev=[[U('photo-1540575467063-178a50c2df87'),'Corporate Seminars','কর্পোরেট সেমিনার'],[U('photo-1529156069898-49953e39b3ac'),'Premium Group Tours','প্রিমিয়াম গ্রুপ ট্যুর'],[U('photo-1569154941061-e231b4725ef1'),'Business Travel Meets','বিজনেস ট্রাভেল মিট']];
- $('eventsGrid').innerHTML=ev.map(e=>`<div class="ev reveal"><img loading="lazy" src="${e[0]}" alt=""><div class="shade"></div><div class="txt"><span class="badge gold">KH DREAM</span><h3>${lang==='bn'?e[2]:e[1]}</h3></div></div>`).join('');
+ const ev=[[U('photo-1540575467063-178a50c2df87'),'Corporate Seminars','কর্পোরেট সেমিনার'],[U('photo-1571896349842-33c89424de2d'),'Premium Travel Experience','প্রিমিয়াম ট্রাভেল অভিজ্ঞতা'],[U('photo-1600880292203-757bb62b4baf'),'Global Business Connections','গ্লোবাল বিজনেস কানেকশন']];
+ $('eventsGrid').innerHTML=ev.map((e,i)=>`<article class="ev reveal ${i===1?'active':''}" tabindex="0" onclick="activateEvent(this)" onmouseenter="activateEvent(this)" onfocus="activateEvent(this)"><img loading="lazy" src="${e[0]}" alt="${lang==='bn'?e[2]:e[1]}"><div class="shade"></div><div class="txt"><div class="line"></div><h3>${lang==='bn'?e[2]:e[1]}</h3><div class="view"><i>⌕</i>${lang==='bn'?'বিস্তারিত দেখুন':'View Details'}</div></div></article>`).join('');
 }
-function renderFaq(){$('faqList').innerHTML=FAQ.map(f=>`<div class="qa reveal"><button onclick="this.parentElement.classList.toggle('open')"><span>${lang==='bn'?f[1]:f[0]}</span><span class="plus">+</span></button><div class="ans"><p>${lang==='bn'?f[3]:f[2]}</p></div></div>`).join('')}
+function activateEvent(el){document.querySelectorAll('.ev').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function renderFaq(){$('faqList').innerHTML=FAQ.map((f,i)=>`<div class="qa reveal ${i===0?'open':''}"><button onclick="toggleFaq(this)"><span class="plus">${i===0?'−':'+'}</span><span>${lang==='bn'?f[1]:f[0]}</span></button><div class="ans"><p>${lang==='bn'?f[3]:f[2]}</p></div></div>`).join('')}
+function toggleFaq(btn){const box=btn.parentElement;const was=box.classList.contains('open');document.querySelectorAll('.qa').forEach(q=>{q.classList.remove('open');q.querySelector('.plus').textContent='+'});if(!was){box.classList.add('open');btn.querySelector('.plus').textContent='−'}}
 const DETAIL={
 'Investor':['Investor registration is the first official step for a foreign company or investor who wants to own and operate a business in Saudi Arabia. The activity, ownership structure and mother-company documents must match before the file is submitted.','After registration approval, the next stages normally include reserving the trade name, issuing the Commercial Registration (CR), and completing the related government and banking setup. Each stage depends on the approved activity, so the document list is confirmed case by case.'],
 'Company News':['A local branch means clients can discuss documents face to face, hand over originals safely, and get status updates without travelling to another city.','Our branches coordinate with each other, so a file started in one city can be followed up through the KH DREAM team anywhere in Riyadh, Jeddah or Jubail.'],
