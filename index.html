@@ -111,17 +111,17 @@ footer h4{color:#fff;font-weight:900;margin-bottom:16px}footer a{display:block;p
 @media(max-width:620px){.grid,.events,.tgrid{grid-template-columns:1fr}.big{min-height:400px}.trend,.newsletter,.cta{padding:30px 22px}.hero{padding:56px 0}.article .bd{padding:24px}.article .ph{height:240px}.fgrid{grid-template-columns:1fr}}
 
 /* Visual Journey expanding panels — same as main site */
-#events{background:#f7f8fb;margin-top:64px;padding:70px 0 76px}
+#events{background:#faf8f4;margin-top:64px;padding:70px 0 76px}
 #events .head{align-items:flex-end}#events .sub{text-align:right;margin-left:auto}
 .events{display:flex;gap:18px;height:640px}
-.ev{flex:1 1 0;height:auto;border-radius:42px;min-width:0;transition:flex .75s cubic-bezier(.22,1,.36,1);box-shadow:0 20px 45px rgba(23,38,83,.13)}
-.ev img{position:absolute;inset:0;transition:transform 1s cubic-bezier(.22,1,.36,1)}
-.ev:hover,.ev:focus,.ev.active{flex:2.75 1 0;outline:0}
-.ev:hover img,.ev:focus img,.ev.active img{transform:scale(1.045)}
+.ev{flex:1 1 0;height:auto;border-radius:42px;min-width:0;transition:flex .9s cubic-bezier(.22,1,.36,1);box-shadow:0 20px 45px rgba(23,38,83,.10);cursor:pointer}
+.ev img{position:absolute;inset:0;filter:saturate(.45) brightness(.9) contrast(.96);transition:transform 1.1s cubic-bezier(.22,1,.36,1),filter .8s ease}
+.ev:hover{flex:2.9 1 0;outline:0}
+.ev:hover img{transform:scale(1.06);filter:saturate(1.08) brightness(1.06) contrast(1.02)}
 .ev .shade{background:linear-gradient(180deg,transparent 48%,rgba(5,10,28,.72));opacity:.55;transition:.5s}
-.ev:hover .shade,.ev:focus .shade,.ev.active .shade{opacity:1}
+.ev:hover .shade{opacity:1}
 .ev .txt{left:0;right:0;padding:42px;opacity:0;transform:translateY(18px);transition:.45s .12s;white-space:nowrap}
-.ev:hover .txt,.ev:focus .txt,.ev.active .txt{opacity:1;transform:none}
+.ev:hover .txt{opacity:1;transform:none}
 .ev .line{width:42px;height:5px;border-radius:9px;background:#ff3348;margin-bottom:18px}
 .ev h3{font-size:clamp(28px,3vw,42px);margin:0 0 18px;letter-spacing:-.8px}
 .ev .view{display:flex;align-items:center;gap:12px;color:#ff3348;font-size:13px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
@@ -156,7 +156,7 @@ footer h4{color:#fff;font-weight:900;margin-bottom:16px}footer a{display:block;p
 .ctabtns .hotel{background:#fff;color:#172653;border:2px solid #dbe2f0}
 .ctabtns .contact{background:#f43a45;color:#fff;border-radius:99px;box-shadow:0 16px 30px rgba(244,58,69,.28)}
 @media(max-width:1000px){.faq{grid-template-columns:1fr}.faq .support{position:static}.events{height:540px}}
-@media(max-width:700px){#events .sub{text-align:left;margin:0}.events{flex-direction:column;height:auto}.ev{height:150px;flex:none;border-radius:28px}.ev.active,.ev:hover,.ev:focus{height:430px;flex:none}.ev .txt{padding:28px;white-space:normal}.faq{gap:28px}.faq .support{padding:34px 26px}.qa button{padding:20px}.qa .ans p{padding:0 20px 22px}.cta{padding:56px 20px}.ctabtns a{width:100%;text-align:center}}
+@media(max-width:700px){#events .sub{text-align:left;margin:0}.events{flex-direction:column;height:auto}.ev{height:150px;flex:none;border-radius:28px}.ev:hover{height:430px;flex:none}.ev .txt{padding:28px;white-space:normal}.faq{gap:28px}.faq .support{padding:34px 26px}.qa button{padding:20px}.qa .ans p{padding:0 20px 22px}.cta{padding:56px 20px}.ctabtns a{width:100%;text-align:center}}
 </style></head><body>
 <div class="top"><div class="wrap"><span data-en="KH DREAM SERVICES LTD — Riyadh · Jeddah · Jubail" data-bn="KH DREAM SERVICES LTD — রিয়াদ · জেদ্দা · জুবাইল">KH DREAM SERVICES LTD — Riyadh · Jeddah · Jubail</span><span>info@khdreamservices.com · +966 57 303 0940</span></div></div>
 <header><div class="wrap nav">
@@ -287,9 +287,8 @@ function renderGrid(){
 function renderTrend(){$('tgrid').innerHTML=[2,5,6,7,8].map((idx,n)=>{const a=ARTICLES[idx];return `<div class="titem" onclick="openArticle(${idx})"><div class="num">${n+1}</div><div class="th"><img loading="lazy" src="${a.img}" alt=""></div><span class="badge" style="font-size:9px;padding:3px 8px">${a.cat}</span><h4>${title(a)}</h4><small>${a.read}</small></div>`}).join('')}
 function renderEvents(){
  const ev=[[U('photo-1540575467063-178a50c2df87'),'Corporate Seminars','কর্পোরেট সেমিনার'],[U('photo-1571896349842-33c89424de2d'),'Premium Travel Experience','প্রিমিয়াম ট্রাভেল অভিজ্ঞতা'],[U('photo-1600880292203-757bb62b4baf'),'Global Business Connections','গ্লোবাল বিজনেস কানেকশন']];
- $('eventsGrid').innerHTML=ev.map((e,i)=>`<article class="ev reveal ${i===1?'active':''}" tabindex="0" onclick="activateEvent(this)" onmouseenter="activateEvent(this)" onfocus="activateEvent(this)"><img loading="lazy" src="${e[0]}" alt="${lang==='bn'?e[2]:e[1]}"><div class="shade"></div><div class="txt"><div class="line"></div><h3>${lang==='bn'?e[2]:e[1]}</h3><div class="view"><i>⌕</i>${lang==='bn'?'বিস্তারিত দেখুন':'View Details'}</div></div></article>`).join('');
+ $('eventsGrid').innerHTML=ev.map((e,i)=>`<article class="ev reveal"><img loading="lazy" src="${e[0]}" alt="${lang==='bn'?e[2]:e[1]}"><div class="shade"></div><div class="txt"><div class="line"></div><h3>${lang==='bn'?e[2]:e[1]}</h3><div class="view"><i>⌕</i>${lang==='bn'?'বিস্তারিত দেখুন':'View Details'}</div></div></article>`).join('');
 }
-function activateEvent(el){document.querySelectorAll('.ev').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
 function renderFaq(){$('faqList').innerHTML=FAQ.map((f,i)=>`<div class="qa reveal ${i===0?'open':''}"><button onclick="toggleFaq(this)"><span class="plus">${i===0?'−':'+'}</span><span>${lang==='bn'?f[1]:f[0]}</span></button><div class="ans"><p>${lang==='bn'?f[3]:f[2]}</p></div></div>`).join('')}
 function toggleFaq(btn){const box=btn.parentElement;const was=box.classList.contains('open');document.querySelectorAll('.qa').forEach(q=>{q.classList.remove('open');q.querySelector('.plus').textContent='+'});if(!was){box.classList.add('open');btn.querySelector('.plus').textContent='−'}}
 const DETAIL={
