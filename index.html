@@ -193,6 +193,31 @@ footer h4{color:#fff;font-weight:900;margin-bottom:16px}footer a{display:block;p
 .qa .plus{order:0!important;flex:0 0 42px!important;width:42px!important;height:42px!important}
 .qa button span:last-child{flex:1;text-align:left}
 @media(max-width:900px){.faq{grid-template-columns:1fr}}
+
+/* Header background designs + ticker redesign */
+.ticker{display:flex;align-items:stretch;background:#0d1738;padding:0;white-space:normal;box-shadow:0 8px 24px rgba(13,23,56,.18)}
+.ticker .live{flex:none;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#EC1F27,#b80d1a);color:#fff;font-weight:900;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;padding:11px 18px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.ticker .live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+.ticker .track{flex:1;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ticker .track>div{display:inline-flex;align-items:center;gap:12px;padding:9px 12px;animation:tick 46s linear infinite}
+.ticker:hover .track>div{animation-play-state:paused}
+.ticker .item{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:13.5px;padding:6px 15px;border-radius:99px;cursor:pointer;transition:.25s}
+.ticker .item:hover{background:#EC1F27;border-color:#EC1F27}
+.ticker .item b{width:7px;height:7px;border-radius:50%;background:#ff4757;flex:none}
+.ticker .item:hover b{background:#fff}
+.hero .bg img{transition:opacity .6s ease}
+.hero[data-bg="2"] .shade{background:linear-gradient(90deg,rgba(10,10,40,.92),rgba(90,10,30,.55) 55%,rgba(10,10,40,.15)),linear-gradient(0deg,rgba(10,10,40,.5),transparent 45%)}
+.hero[data-bg="3"] .shade{background:linear-gradient(180deg,rgba(8,15,42,.55),rgba(8,15,42,.35) 45%,rgba(8,15,42,.88))}
+.hero[data-bg="3"] .wrap{text-align:center}.hero[data-bg="3"] h1,.hero[data-bg="3"] p{margin-left:auto;margin-right:auto}.hero[data-bg="3"] .search{margin:auto}.hero[data-bg="3"] .stats{justify-content:center}
+.hero[data-bg="4"] .shade{background:linear-gradient(115deg,rgba(8,15,42,.96) 0%,rgba(8,15,42,.82) 42%,rgba(236,31,39,.28) 100%)}
+.hero[data-bg="5"] .shade{background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.82) 46%,rgba(255,255,255,.12) 80%)}
+.hero[data-bg="5"]{color:#172653}.hero[data-bg="5"] p{color:#43527c}.hero[data-bg="5"] .crumb{color:#EC1F27}.hero[data-bg="5"] .stats span{color:#5b6a94}
+.bgswitch{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:90;display:flex;align-items:center;gap:8px;background:rgba(13,23,56,.96);padding:10px 14px;border-radius:99px;box-shadow:0 18px 44px rgba(0,0,0,.35);color:#fff;font-weight:800;font-size:14px;max-width:96vw;overflow-x:auto;white-space:nowrap}
+.bgswitch button{border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;width:46px;height:46px;border-radius:50%;font-weight:900;font-size:16px;cursor:pointer;flex:none;transition:.25s;font-family:inherit}
+.bgswitch button:hover{border-color:#fff;transform:translateY(-2px)}
+.bgswitch button.on{background:#EC1F27;border-color:#EC1F27}
+@media(max-width:620px){.ticker .live{padding:11px 12px;font-size:10px}.bgswitch{font-size:12px;padding:8px 10px}.bgswitch button{width:42px;height:42px}}
 </style></head><body>
 <div class="top"><div class="wrap"><span data-en="KH DREAM SERVICES LTD — Riyadh · Jeddah · Jubail" data-bn="KH DREAM SERVICES LTD — রিয়াদ · জেদ্দা · জুবাইল">KH DREAM SERVICES LTD — Riyadh · Jeddah · Jubail</span><span>info@khdreamservices.com · +966 57 303 0940</span></div></div>
 <header><div class="wrap nav">
@@ -206,8 +231,8 @@ footer h4{color:#fff;font-weight:900;margin-bottom:16px}footer a{display:block;p
 </nav>
 <button class="lang" id="langBtn" onclick="toggleLang()">বাংলা</button>
 </div></header>
-<div class="ticker"><div id="ticker"></div></div>
-<div class="hero"><div class="bg"><img src="https://images.unsplash.com/photo-1694018359679-49465b4c0d61?q=80&w=1800&auto=format&fit=crop" alt="KH DREAM News"></div><div class="shade"></div>
+<div class="ticker"><span class="live"><i></i><span data-en="Live Updates" data-bn="লাইভ আপডেট">Live Updates</span></span><div class="track"><div id="ticker"></div></div></div>
+<div class="hero" id="hero" data-bg="1"><div class="bg"><img id="heroImg" src="https://images.unsplash.com/photo-1694018359679-49465b4c0d61?q=80&w=1800&auto=format&fit=crop" alt="KH DREAM News"></div><div class="shade"></div>
 <div class="wrap">
 <div class="crumb" data-en="Home / News & Media Hub" data-bn="হোম / নিউজ ও মিডিয়া হাব">Home / News &amp; Media Hub</div>
 <h1 data-en="Your Trusted Hub for Latest News & Visa Updates" data-bn="সর্বশেষ নিউজ ও ভিসা আপডেটের বিশ্বস্ত ঠিকানা">Your Trusted Hub for Latest News &amp; Visa Updates</h1>
@@ -311,7 +336,7 @@ const FAQ=[
 let lang='en',cat='All',query='';
 const $=id=>document.getElementById(id);
 function title(a){return lang==='bn'?a.tb:a.t}
-function renderTicker(){const s=ARTICLES.map(a=>'📰 '+title(a)).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ');$('ticker').innerHTML=s+' &nbsp;&nbsp;•&nbsp;&nbsp; '+s}
+function renderTicker(){const s=ARTICLES.map((a,i)=>`<span class="item" onclick="openArticle(${i})"><b></b>${title(a)}</span>`).join('');$('ticker').innerHTML=s+s}
 function renderHot(){$('hot').innerHTML=[2,5,6,7].map(i=>{const a=ARTICLES[i];return `<div class="hotitem" onclick="openArticle(${i})"><div class="th"><img loading="lazy" src="${a.img}" alt=""></div><div><span class="badge navy" style="font-size:9px;padding:3px 8px">${a.cat}</span><h4>${title(a)}</h4><small>${a.read} · ${a.date}</small></div></div>`}).join('')}
 function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button class="cat ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
 function setCat(c){cat=c;renderCats();renderGrid()}
@@ -359,4 +384,15 @@ function renderAll(){renderTicker();renderHot();renderCats();renderGrid();render
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
 function observe(){document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
 renderAll();observe();
-</script></body></html>
+</script><div class="bgswitch" id="bgSwitch"><span data-en="Header Background:" data-bn="হেডার ব্যাকগ্রাউন্ড:">Header Background:</span></div>
+<script>
+const HERO_BGS=[
+'https://images.unsplash.com/photo-1694018359679-49465b4c0d61?q=80&w=1800&auto=format&fit=crop',
+'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1800&auto=format&fit=crop',
+'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1800&auto=format&fit=crop',
+'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1800&auto=format&fit=crop',
+'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1800&auto=format&fit=crop'];
+function setBg(n){const h=document.getElementById('hero'),im=document.getElementById('heroImg');h.dataset.bg=n;im.style.opacity=0;const pre=new Image();pre.onload=()=>{im.src=HERO_BGS[n-1];im.style.opacity=1};pre.src=HERO_BGS[n-1];document.querySelectorAll('#bgSwitch button').forEach((b,i)=>b.classList.toggle('on',i===n-1));try{localStorage.setItem('khNewsBg',n)}catch(e){}}
+(function(){const box=document.getElementById('bgSwitch');for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent=i;b.title='Background '+i;b.onclick=()=>{setBg(i);window.scrollTo({top:0,behavior:'smooth'})};box.appendChild(b)}let saved=1;try{saved=+localStorage.getItem('khNewsBg')||1}catch(e){}if(saved<1||saved>5)saved=1;setBg(saved)})();
+</script>
+</body></html>
