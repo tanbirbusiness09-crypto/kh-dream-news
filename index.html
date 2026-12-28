@@ -227,6 +227,30 @@ footer h4{color:#fff;font-weight:900;margin-bottom:16px}footer a{display:block;p
 .hero[data-bg="1"] .shade,.hero[data-bg="2"] .shade,.hero[data-bg="3"] .shade,.hero[data-bg="4"] .shade,.hero[data-bg="5"] .shade{background:linear-gradient(90deg,rgba(8,15,42,.93) 0%,rgba(13,23,56,.72) 46%,rgba(13,23,56,.16) 80%,rgba(13,23,56,.05) 100%),linear-gradient(0deg,rgba(8,15,42,.5),transparent 45%)}
 .hero[data-bg="3"] .wrap{text-align:left}.hero[data-bg="3"] h1,.hero[data-bg="3"] p{margin-left:0;margin-right:0}.hero[data-bg="3"] .search{margin:0}.hero[data-bg="3"] .stats{justify-content:flex-start}
 .hero[data-bg="5"]{color:#fff}.hero[data-bg="5"] p{color:#dbe4ff}.hero[data-bg="5"] .crumb{color:#ffb3b8}.hero[data-bg="5"] .stats span{color:#c4cfee}
+
+/* Press Releases premium redesign */
+#press{margin-top:64px;padding:66px 0 72px;background:linear-gradient(180deg,#eef2fb,#f8faff 55%,#fff)}
+#press .head{margin-bottom:30px}
+.press{gap:28px}
+.pcard{padding:0;overflow:hidden;border:1px solid #e3e9f6;border-top:0;border-radius:28px;box-shadow:0 18px 44px rgba(23,38,83,.12);cursor:pointer;display:flex;flex-direction:column;background:#fff;transition:transform .35s,box-shadow .35s}
+.pcard:hover{transform:translateY(-7px);box-shadow:0 30px 60px rgba(23,38,83,.20)}
+.pcard .pph{position:relative;height:262px;overflow:hidden;flex:none}
+.pcard .pph img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.pcard:hover .pph img{transform:scale(1.08)}
+.pcard .pph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,15,42,.18),transparent 42%,rgba(8,15,42,.55))}
+.pcard .ptag{position:absolute;z-index:2;left:20px;top:20px;background:#EC1F27;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;padding:8px 14px;border-radius:99px;box-shadow:0 10px 24px rgba(236,31,39,.35)}
+.pcard .ptag.navy{background:#172653;box-shadow:0 10px 24px rgba(23,38,83,.35)}
+.pcard .pdate{position:absolute;z-index:2;left:20px;bottom:18px;background:rgba(255,255,255,.94);color:#172653;font-size:12.5px;font-weight:900;padding:8px 14px;border-radius:99px}
+.pcard .pdemo{position:absolute;z-index:2;right:20px;top:20px;background:#fff3cd;color:#8a6d00;font-size:10px;font-weight:900;letter-spacing:1.4px;padding:7px 12px;border-radius:99px}
+.pcard .pbd{padding:28px 30px 30px;display:flex;flex-direction:column;flex:1}
+.pcard h3{font-size:25px;line-height:1.32;margin:0 0 12px;letter-spacing:-.4px}
+.pcard p{font-size:15.5px}
+.pcard .pmeta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pcard .pmeta span{background:#eef2fb;color:#43527c;font-size:12px;font-weight:800;padding:7px 12px;border-radius:99px}
+.pcard .pread{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:10px;color:#EC1F27;font-weight:900;font-size:15px}
+.pcard .pread i{font-style:normal;width:36px;height:36px;border-radius:50%;background:#EC1F27;color:#fff;display:grid;place-items:center;transition:.3s}
+.pcard:hover .pread i{transform:translateX(5px);background:#172653}
+@media(max-width:620px){#press{padding:48px 0 54px}.pcard .pph{height:220px}.pcard .pbd{padding:24px 22px 26px}.pcard h3{font-size:22px}}
 </style></head><body>
 <div class="top"><div class="wrap"><span data-en="KH DREAM SERVICES LTD — Riyadh · Jeddah · Jubail" data-bn="KH DREAM SERVICES LTD — রিয়াদ · জেদ্দা · জুবাইল">KH DREAM SERVICES LTD — Riyadh · Jeddah · Jubail</span><span>info@khdreamservices.com · +966 57 303 0940</span></div></div>
 <header><div class="wrap nav">
@@ -275,10 +299,16 @@ footer h4{color:#fff;font-weight:900;margin-bottom:16px}footer a{display:block;p
 <div class="head reveal"><div><div class="eyebrow" data-en="Official Announcements" data-bn="অফিসিয়াল ঘোষণা">Official Announcements</div>
 <h2 class="title" data-en="Press Releases" data-bn="প্রেস রিলিজ">Press Releases</h2></div></div>
 <div class="press">
-<article class="pcard reveal"><div class="date">August 3, 2026</div><h3>KH DREAM Opens New Corporate Branch in Jubail</h3>
-<p>Our newest corporate branch in Jubail brings visa, travel, ticketing and corporate support services closer to clients in Jubail and surrounding areas.</p></article>
-<article class="pcard reveal"><div class="date">August 3, 2026</div><h3>New E-Visa Portal Launch<span class="demo">DEMO</span></h3>
-<p>Our automated E-Visa processing portal is being prepared for corporate partners. Final launch details will be announced here once confirmed.</p></article>
+<article class="pcard reveal" onclick="openArticle(1)"><div class="pph"><img loading="lazy" src="https://blog.bayut.sa/uploads/2025/10/Blog-Header-1440x625-001-30.jpg" alt="Jubail, Saudi Arabia"><span class="ptag" data-en="New Branch" data-bn="নতুন শাখা">New Branch</span><span class="pdate">📅 August 3, 2026</span></div>
+<div class="pbd"><h3 data-en="KH DREAM Opens New Corporate Branch in Jubail" data-bn="জুবাইলে KH DREAM-এর নতুন কর্পোরেট শাখা">KH DREAM Opens New Corporate Branch in Jubail</h3>
+<p data-en="Our newest corporate branch in Jubail brings visa, travel, ticketing and corporate support services closer to clients in Jubail and surrounding areas." data-bn="জুবাইলে আমাদের নতুন কর্পোরেট শাখা ভিসা, ট্রাভেল, টিকেটিং ও কর্পোরেট সাপোর্ট সার্ভিস জুবাইল ও আশপাশের ক্লায়েন্টদের আরও কাছে নিয়ে এসেছে।">Our newest corporate branch in Jubail brings visa, travel, ticketing and corporate support services closer to clients in Jubail and surrounding areas.</p>
+<div class="pmeta"><span data-en="📍 Jubail City Center" data-bn="📍 জুবাইল সিটি সেন্টার">📍 Jubail City Center</span><span data-en="Visa · Travel · Ticketing" data-bn="ভিসা · ট্রাভেল · টিকেটিং">Visa · Travel · Ticketing</span></div>
+<div class="pread"><span data-en="Read Announcement" data-bn="ঘোষণাটি পড়ুন">Read Announcement</span><i>→</i></div></div></article>
+<article class="pcard reveal" onclick="window.open('https://wa.me/966572020028?text=Hello%20KH%20DREAM%2C%20I%20want%20to%20know%20about%20the%20E-Visa%20portal.','_blank')"><div class="pph"><img loading="lazy" src="https://www.cseternational.com/uploads/2020/5b483916d37a93784c66ad86975100bd.jpg" alt="Online e-visa application with passport"><span class="ptag navy" data-en="E-Visa Portal" data-bn="ই-ভিসা পোর্টাল">E-Visa Portal</span><span class="pdemo">DEMO</span><span class="pdate">📅 August 3, 2026</span></div>
+<div class="pbd"><h3 data-en="New E-Visa Portal Launch" data-bn="নতুন ই-ভিসা পোর্টাল চালু">New E-Visa Portal Launch</h3>
+<p data-en="Our automated E-Visa processing portal is being prepared for corporate partners. Final launch details will be announced here once confirmed." data-bn="কর্পোরেট পার্টনারদের জন্য আমাদের অটোমেটেড ই-ভিসা প্রসেসিং পোর্টাল প্রস্তুত হচ্ছে। চূড়ান্ত চালুর তথ্য নিশ্চিত হলে এখানে জানানো হবে।">Our automated E-Visa processing portal is being prepared for corporate partners. Final launch details will be announced here once confirmed.</p>
+<div class="pmeta"><span data-en="🛂 Online Application" data-bn="🛂 অনলাইন আবেদন">🛂 Online Application</span><span data-en="Corporate Partners" data-bn="কর্পোরেট পার্টনার">Corporate Partners</span></div>
+<div class="pread"><span data-en="Ask on WhatsApp" data-bn="WhatsApp-এ জানুন">Ask on WhatsApp</span><i>→</i></div></div></article>
 </div></div></section>
 <section id="events"><div class="wrap">
 <div class="head reveal"><div><div class="eyebrow" data-en="Visual Journey" data-bn="ছবিতে আমাদের যাত্রা">Visual Journey</div>
